@@ -10,6 +10,7 @@ export class OrderItemInputDto {
     @IsInt({ message: "Jumlah harus berupa angka bulat" })
     @Min(1, { message: "Jumlah minimal 1" })
     readonly quantity: number;
+    price: any;
 }
 
 export class CreateOrderItemDto extends OrderItemInputDto {

@@ -1,6 +1,6 @@
 import {Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn} from 'typeorm';
 import { ShipmentStatus } from '../../config/enum.js';
-import { Order } from '../../orders/entities/oders-entity.js';
+import { Order } from '../../orders/entities/orders-entity.js';
 import type { Relation } from "typeorm";
 
 @Entity({ name: 'shipments' })

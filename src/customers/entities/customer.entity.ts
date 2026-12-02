@@ -8,7 +8,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { CustomerAddress } from '../../customer_addresses/entities/customer-address.entity.js';
-import { Order } from '../../orders/entities/oders-entity.js';
+import { Order } from '../../orders/entities/orders-entity.js';
 
 @Entity({ name: 'customers' })
 export class Customer {

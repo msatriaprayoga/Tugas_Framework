@@ -43,4 +43,5 @@ export class CreateOrderDto {
     @IsNotEmpty({ message: "Kode pos tidak boleh kosong" })
     @MaxLength(10, { message: "Kode pos maksimal 10 karakter" })
     readonly shippingPostalCode: string;
+    order_number: any;
 }

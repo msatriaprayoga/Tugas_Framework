@@ -1,7 +1,7 @@
 import {Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn} from 'typeorm';
 import { PaymentStatus } from '../../config/enum.js';
 import { decimalTransformer } from '../../config/decimal.transformers.js';
-import { Order } from '../../orders/entities/oders-entity.js';
+import { Order } from '../../orders/entities/orders-entity.js';
 import type { Relation } from "typeorm";
 
 @Entity({ name: 'payments' })
