@@ -1,6 +1,7 @@
 import { IsInt, IsNotEmpty, IsUUID, Min } from "class-validator";
 
-
+// Harga TIDAK diterima dari client. Harga selalu diambil dari books.price
+// saat pesanan dibuat, lalu disimpan sebagai snapshot di order_items.price.
 export class OrderItemInputDto {
     @IsNotEmpty({ message: "ID buku tidak boleh kosong" })
     @IsUUID("all", { message: "ID buku harus berupa UUID" })
@@ -10,7 +11,6 @@ export class OrderItemInputDto {
     @IsInt({ message: "Jumlah harus berupa angka bulat" })
     @Min(1, { message: "Jumlah minimal 1" })
     readonly quantity: number;
-    price: any;
 }
 
 export class CreateOrderItemDto extends OrderItemInputDto {

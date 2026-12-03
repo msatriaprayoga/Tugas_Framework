@@ -1,4 +1,4 @@
-import { Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToMany, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Check, Column, CreateDateColumn, DeleteDateColumn, Entity, JoinColumn, OneToMany, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 import type { Relation } from "typeorm";
 import { decimalTransformer } from "../../config/decimal.transformers.js";
 import { Category } from "../../categories/entities/categories-entity.js";
@@ -7,6 +7,8 @@ import { BookAuthor } from "../../book_authors/entities/book_authors-entity.js";
 import { OrderItem } from "../../order_items/entities/order-item.entity.js";
 
 @Entity({name: 'books'})
+@Check('"price" >= 0')
+@Check('"stock" >= 0')
 export class Book{
     @PrimaryGeneratedColumn('uuid')
     id: string;

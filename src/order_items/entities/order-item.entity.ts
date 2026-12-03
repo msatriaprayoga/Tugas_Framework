@@ -1,10 +1,11 @@
-import {Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
+import {Check, Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn} from 'typeorm';
 import { decimalTransformer } from '../../config/decimal.transformers.js';
 import { Book } from '../../books/entities/book-entity.js';
 import { Order } from '../../orders/entities/orders-entity.js';
 import type { Relation } from "typeorm";
 
 @Entity({ name: 'order_items' })
+@Check('"quantity" > 0')
 export class OrderItem {
   @PrimaryGeneratedColumn('uuid')
   id: string;

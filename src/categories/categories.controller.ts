@@ -3,7 +3,7 @@ import { CategoriesService } from './categories.service.js';
 import { CreateCategoryDto } from './dto/create-categories.dto.js';
 
 @Controller('categories')
-export class CategoryController {
+export class CategoriesController {
     constructor(
         private readonly categoriesService: CategoriesService
     ) {}
